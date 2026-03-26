@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <!-- App identity -->
+    <key>CFBundleName</key>
+    <string>Asfalis</string>
+    <key>CFBundleDisplayName</key>
+    <string>Asfalis</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.asfalis.ios</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+
+    <!-- ── Background Modes ──────────────────────────────────────────── -->
+    <!-- location        : CoreLocation always-on for Auto SOS + Live Map -->
+    <!-- bluetooth-central : CoreBluetooth IoT wearable scan in background -->
+    <!-- remote-notification : FCM / APNs silent pushes                -->
+    <!-- fetch           : periodic background refresh                  -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>location</string>
+        <string>bluetooth-central</string>
+        <string>remote-notification</string>
+        <string>fetch</string>
+    </array>
+
+    <!-- ── Privacy Usage Descriptions ───────────────────────────────── -->
+    <!-- Required by App Store Review guidelines — must be non-empty    -->
+
+    <!-- Location -->
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Asfalis uses your location to include it in SOS alerts sent to your trusted contacts and to power the automatic danger-detection feature.</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>Asfalis needs your location at all times to detect emergencies and alert your trusted contacts instantly.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Asfalis uses your location to show you on the live map and to include it in SOS alerts.</string>
+
+    <!-- Bluetooth -->
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Asfalis connects to your ESP32 wearable device via Bluetooth to receive physical SOS button presses and monitor your proximity for safety.</string>
+
+    <!-- Motion / CoreMotion -->
+    <key>NSMotionUsageDescription</key>
+    <string>Asfalis uses the accelerometer and gyroscope to automatically detect falls and dangerous motion patterns that may indicate an emergency.</string>
+
+    <!-- ── Scenes & UI ────────────────────────────────────────────────── -->
+    <key>UILaunchStoryboardName</key>
+    <string>LaunchScreen</string>
+
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+
+    <!-- Dark mode only — mirrors Android dark theme -->
+    <key>UIUserInterfaceStyle</key>
+    <string>Dark</string>
+
+    <!-- ── Supported orientations ────────────────────────────────────── -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+
+    <!-- ── Network Security ───────────────────────────────────────────── -->
+    <!-- Production only uses HTTPS — no cleartext exceptions needed    -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+    </dict>
+
+    <!-- ── Firebase ───────────────────────────────────────────────────── -->
+    <!-- Place GoogleService-Info.plist in the project root             -->
+    <!-- Firebase SDK reads it automatically via FirebaseApp.configure() -->
+
+</dict>
+</plist>
